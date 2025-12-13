@@ -1,4 +1,5 @@
 from qiskit import *
+import matplotlib.pyplot as plt
 from qiskit_aer import AerSimulator
 
 circuit = QuantumCircuit(3, 3)
@@ -49,3 +50,4 @@ counts = result.get_counts()
 
 # importing plot_histogram which will help us visualize the results.
 plot_histogram(counts)
+plt.show()
