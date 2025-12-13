@@ -1,1 +1,1 @@
-pip install qiskit
+pip install qiskit qiskit-aer matplotlib
