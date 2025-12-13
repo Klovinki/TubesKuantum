@@ -6,7 +6,6 @@ circuit = QuantumCircuit(3, 3)
 circuit.x(0)  # used to apply an X gate.
 circuit.barrier()
 
-# This is how we apply a Hadamard gate on Q1.
 circuit.h(1)
 circuit.cx(1, 2)
 circuit.cx(0, 1)
@@ -20,7 +19,8 @@ circuit.barrier()
 
 circuit.cx(1, 2)
 circuit.cz(0, 2)
-circuit.draw(output='mpl')
+fig_circuit = circuit.draw(output='mpl')
+fig_circuit.savefig("teleportation_circuit.png", dpi=300, bbox_inches="tight")
 
 # The first step is to call a simulator
 # which we will use to perform simulations.
@@ -49,5 +49,5 @@ counts = result.get_counts()
 # (for example, 111 came x times, 101 came y times etc.)
 
 # importing plot_histogram which will help us visualize the results.
-plot_histogram(counts)
-plt.show()
+fig_hist = plot_histogram(counts)
+fig_hist.savefig("measurement_histogram.png", dpi=300, bbox_inches="tight")
