@@ -1,1 +1,1 @@
-pip install qiskit qiskit-aer qiskit-visualization pylatexenc
+pip install qiskit

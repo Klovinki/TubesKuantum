@@ -1,44 +1,30 @@
 from qiskit import QuantumCircuit
-from qiskit.quantum_info import Statevector, state_fidelity
-import numpy as np
+from qiskit.quantum_info import Statevector, partial_trace, state_fidelity
 
-# Create a 3-qubit quantum circuit
 qc = QuantumCircuit(3)
 
-# --- Step 1: Prepare the input state |psi> on qubit 0 ---
-# |psi> = (|0> + |1>) / sqrt(2)
+# Input state |+> on q0
 qc.h(0)
 
-# --- Step 2: Create Bell pair between qubit 1 and qubit 2 ---
+# Bell pair on q1-q2
 qc.h(1)
 qc.cx(1, 2)
 
-# Save initial statevector (before teleportation)
 initial_state = Statevector.from_instruction(qc)
 
-# --- Step 3: Alice's operations ---
+# Alice ops
 qc.cx(0, 1)
 qc.h(0)
 
-# --- Step 4: Measurements (simulated via conditional gates) ---
-# In statevector simulation, we emulate measurement outcomes
-# by applying all possible corrections coherently
+# Coherent corrections (unitary feed-forward)
+qc.cx(1, 2)   # X correction controlled by q1
+qc.cz(0, 2)   # Z correction controlled by q0
 
-# Conditional correction operations
-qc.cx(1, 2)  # X correction
-qc.cz(0, 2)  # Z correction
-
-# Final statevector after teleportation
 final_state = Statevector.from_instruction(qc)
 
-# --- Step 5: Extract reduced states for comparison ---
-# Initial state of qubit 0
-psi_initial = initial_state.partial_trace([1, 2])
+# --- Correct partial trace usage ---
+rho_initial_q0 = partial_trace(initial_state, [1, 2])  # keep q0
+rho_final_q2   = partial_trace(final_state, [0, 1])    # keep q2
 
-# Final state of qubit 2
-psi_final = final_state.partial_trace([0, 1])
-
-# Compute fidelity
-fidelity = state_fidelity(psi_initial, psi_final)
-
+fidelity = state_fidelity(rho_initial_q0, rho_final_q2)
 print("Teleportation fidelity:", fidelity)
